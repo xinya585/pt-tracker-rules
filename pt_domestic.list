@@ -1,5 +1,5 @@
 # PT 站点域名规则集 - 国内 PT 站点
-# 数据来源: PT监护室(savept.icu) 2026-11-30 快照 + 社区整理
+# 数据来源: PT监护室(savept.icu) 2026-12-01 快照 + 社区整理
 # 状态说明: [病危]=监控异常暂不可达  [已关站]=已关站/死亡  [状态未知]=未监测到
 # 如需直连国内站点/避免国外站点IP变动触发风控, 可整组指向直连
 DOMAIN-SUFFIX,1ptba.com
@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,duckboobee.org
 DOMAIN-SUFFIX,et8.org
 DOMAIN-SUFFIX,fsm.name # [已关站]
 DOMAIN-SUFFIX,gainbound.net # [已关站]
-DOMAIN-SUFFIX,greatposterwall.com
+DOMAIN-SUFFIX,greatposterwall.com # [病危]
 DOMAIN-SUFFIX,hdarea.club
 DOMAIN-SUFFIX,hdatmos.club # [已关站]
 DOMAIN-SUFFIX,hdbao.cc # [病危]
@@ -104,7 +104,7 @@ DOMAIN-SUFFIX,pt.mypt.cc
 DOMAIN-SUFFIX,pt.novahd.top
 DOMAIN-SUFFIX,pt.ourhelp.club
 DOMAIN-SUFFIX,pt.sjtu.edu.cn
-DOMAIN-SUFFIX,pt.soulvoice.club
+DOMAIN-SUFFIX,pt.soulvoice.club # [病危]
 DOMAIN-SUFFIX,pt.tey.cc
 DOMAIN-SUFFIX,pt.tu88.men # [状态未知]
 DOMAIN-SUFFIX,pt.vclib.online
