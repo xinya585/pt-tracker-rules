@@ -1,5 +1,5 @@
 # PT 站点域名规则集 - 国内 PT 站点
-# 数据来源: PT监护室(savept.icu) 2026-12-13 快照 + 社区整理
+# 数据来源: PT监护室(savept.icu) 2026-12-14 快照 + 社区整理
 # 状态说明: [病危]=监控异常暂不可达  [已关站]=已关站/死亡  [状态未知]=未监测到
 # 如需直连国内站点/避免国外站点IP变动触发风控, 可整组指向直连
 DOMAIN-SUFFIX,1ptba.com
@@ -51,7 +51,7 @@ DOMAIN-SUFFIX,htpt.cc
 DOMAIN-SUFFIX,hudbt.hust.edu.cn # [状态未知]
 DOMAIN-SUFFIX,kamept.com
 DOMAIN-SUFFIX,kp.m-team.cc
-DOMAIN-SUFFIX,kufei.org # [病危]
+DOMAIN-SUFFIX,kufei.org
 DOMAIN-SUFFIX,leaves.red # [已关站]
 DOMAIN-SUFFIX,lemonhd.club # [已关站]
 DOMAIN-SUFFIX,lemonhd.net
@@ -72,7 +72,7 @@ DOMAIN-SUFFIX,okpt.net
 DOMAIN-SUFFIX,oldtoons.world
 DOMAIN-SUFFIX,open.cd
 DOMAIN-SUFFIX,oshen.win
-DOMAIN-SUFFIX,our.kelu.one
+DOMAIN-SUFFIX,our.kelu.one # [病危]
 DOMAIN-SUFFIX,ourbits.club
 DOMAIN-SUFFIX,p.t-baozi.cc
 DOMAIN-SUFFIX,pandapt.net
@@ -177,7 +177,7 @@ DOMAIN-SUFFIX,www.tokyo-manga.top
 DOMAIN-SUFFIX,www.uhddolby.com
 DOMAIN-SUFFIX,xdypt.vip
 DOMAIN-SUFFIX,xing.xingyunge.sbs
-DOMAIN-SUFFIX,xingtan.one # [病危]
+DOMAIN-SUFFIX,xingtan.one
 DOMAIN-SUFFIX,xingwan.cc
 DOMAIN-SUFFIX,xingyungept.org
 DOMAIN-SUFFIX,yemapt.org
