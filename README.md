@@ -104,7 +104,8 @@ PT 站点的流量大头来自「盒子」(seedbox)。域名规则只能拦住 t
 - 数据源：路由器上按日聚合的连接记录，取单 IP 下行 ≥ 1 GB（或下行 ≥ 0.3 GB 且连接数 ≥ 500）的目标
 - 归属核验：对候选 IP 做反向 DNS，只保留 PTR 指向盒子服务商命名规则的（OVH `ip-x-x-x.net/eu`、Hetzner `clients.your-server.de`、netcup `*.srv.de`、`hostdzire`、`fireapi.de` 等）
 - 剔除：Telegram / Google / Cloudflare / Azure / 国内家宽等非盒子网段；无 PTR 的云主机一律不收录
-- 当前规模：**152 条 IPv4**，覆盖历史盒子侧下行流量约 **68%**（剩余部分是家宽/小水管 peer，不占流量大头）
+- IPv6 侧按 **/64 前缀**聚合（盒子会轮换接口地址，同一 /64 视为同一台机器），剔除 Cloudflare / Google / Telegram / AWS / Azure 等网段
+- 当前规模：**152 条 IPv4 + 129 条 IPv6(/64) = 281 条**，覆盖历史盒子侧下行流量约 **92%**（剩余是家宽 / 小水管 peer，占不到大头）
 
 ### 使用方法（Mihomo / Clash）
 
