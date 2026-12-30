@@ -90,6 +90,56 @@ rules:
   - RULE-SET,pt_foreign,默认代理
 ```
 
+## 📦 盒子 / Seedbox IP 集
+
+PT 站点的流量大头来自「盒子」(seedbox)。域名规则只能拦住 tracker 的 announce 和站点页面，**peer 之间是纯 IP:端口，域名规则拦不住**，于是 BT 连接会落到兜底分组被代理，白白吃掉机场流量。这份 IP 集就是为了把盒子 peer 钉死直连。
+
+> **📦 盒子 IP 集**
+> `https://raw.githubusercontent.com/xinya585/pt-tracker-rules/main/pt_box_ip.list`
+>
+> 备用格式：[`pt_box_ip_clash.list`](pt_box_ip_clash.list)（Clash/Mihomo 的 `IP-CIDR,xxx,no-resolve`）、[`pt_box_ip.json`](pt_box_ip.json)（sing-box source rule-set）
+
+### 生成口径
+
+- 数据源：路由器上按日聚合的连接记录，取单 IP 下行 ≥ 1 GB（或下行 ≥ 0.3 GB 且连接数 ≥ 500）的目标
+- 归属核验：对候选 IP 做反向 DNS，只保留 PTR 指向盒子服务商命名规则的（OVH `ip-x-x-x.net/eu`、Hetzner `clients.your-server.de`、netcup `*.srv.de`、`hostdzire`、`fireapi.de` 等）
+- 剔除：Telegram / Google / Cloudflare / Azure / 国内家宽等非盒子网段；无 PTR 的云主机一律不收录
+- 当前规模：**152 条 IPv4**，覆盖历史盒子侧下行流量约 **68%**（剩余部分是家宽/小水管 peer，不占流量大头）
+
+### 使用方法（Mihomo / Clash）
+
+```
+rule-providers:
+  pt_box_ip:
+    type: http
+    behavior: ipcidr
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/xinya585/pt-tracker-rules/main/pt_box_ip_clash.list"
+```
+
+```
+rules:
+  - RULE-SET,pt_box_ip,直连
+  # 放在 geolocation-!cn / 兜底规则之前
+```
+
+### 使用方法（sing-box）
+
+```
+{
+  "type": "remote", "tag": "pt-box-ip", "format": "source",
+  "url": "https://raw.githubusercontent.com/xinya585/pt-tracker-rules/main/pt_box_ip.json",
+  "update_interval": "24h"
+}
+```
+
+```
+{ "rule_set": ["pt-box-ip"], "outbound": "direct" }
+```
+
+> 注意：BT 握手多数是加密的，靠协议嗅探识别率很低（实测约 4%），IP 匹配才是可靠手段。盒子会换 IP，建议定期用同样的口径重新生成。
+
 ## 致谢
 
 - 站点监测数据：**PT监护室** (https://savept.icu)
